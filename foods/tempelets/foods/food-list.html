@@ -1,0 +1,102 @@
+{% extends 'foods/base.html' %}
+
+{% block content %}
+
+<h2>Food Menu</h2>
+
+<a href="{% url 'food_create' %}">Add New Food</a>
+
+<hr>
+
+<!-- Search and Filter -->
+<form method="GET">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Search food name"
+        value="{{ name }}"
+    >
+
+    <select name="category">
+
+        <option value="">All Categories</option>
+
+        <option value="Starter"
+            {% if category == 'Starter' %}selected{% endif %}>
+            Starter
+        </option>
+
+        <option value="Main Course"
+            {% if category == 'Main Course' %}selected{% endif %}>
+            Main Course
+        </option>
+
+        <option value="Dessert"
+            {% if category == 'Dessert' %}selected{% endif %}>
+            Dessert
+        </option>
+
+        <option value="Beverages"
+            {% if category == 'Beverages' %}selected{% endif %}>
+            Beverages
+        </option>
+
+    </select>
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'food_list' %}">Clear</a>
+
+</form>
+
+<hr>
+
+{% if foods %}
+
+    {% for food in foods %}
+
+        <h3>{{ food.name }}</h3>
+
+        <p>Category: {{ food.category }}</p>
+
+        <p>Description: {{ food.description }}</p>
+
+        <p>Price: ₹{{ food.price }}</p>
+
+        <p>Food Type: {{ food.food_type }}</p>
+
+        <p>
+            Availability:
+
+            {% if food.availability %}
+                Available
+            {% else %}
+                Not Available
+            {% endif %}
+
+        </p>
+
+        <a href="{% url 'food_detail' food.pk %}">View</a>
+
+        |
+
+        <a href="{% url 'food_update' food.pk %}">Edit</a>
+
+        |
+
+        <a href="{% url 'food_delete' food.pk %}">Delete</a>
+
+        <hr>
+
+    {% endfor %}
+
+{% else %}
+
+    <h3>No Food Items Found</h3>
+
+    <p>Please add a food item to your menu.</p>
+
+{% endif %}
+
+{% endblock %}

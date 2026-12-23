@@ -1,0 +1,21 @@
+{% extends 'foods/base.html' %}
+
+{% block content %}
+
+<h2>Food Form</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Food</button>
+
+</form>
+
+<br>
+
+<a href="{% url 'food_list' %}">Back to Menu</a>
+
+{% endblock %}
